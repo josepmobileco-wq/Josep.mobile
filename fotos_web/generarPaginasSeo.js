@@ -721,6 +721,39 @@ llms += `\n${MARCA_LLMS}\nÚltima actualización: ${hoy}. Precios en pesos colom
     grupos.filter(g => g.items.length).map(g => `\n### ${g.titulo}\n` + g.items.map(lineaLlms).join('\n')).join('\n') + '\n';
 fs.writeFileSync(LLMS, llms, 'utf8');
 
+// ---- productos-google.xml: feed para Google Merchant Center (Shopping gratis). Google lo descarga solo cada dia ----
+const cdata = (t) => '<![CDATA[' + String(t == null ? '' : t).replace(/]]>/g, ']]]]><![CDATA[>') + ']]>';
+const urlImg = (f) => `${BASE_URL}/${encodeURI(f)}`;
+const feedItems = publicados.filter(p => precioNum(p.precio) > 0 && (p.fotos || []).length).map(p => {
+    const fotos = p.fotos || [];
+    const desc = String(p.detalles || p.corta || p.nombre).replace(/\s+/g, ' ').trim().slice(0, 4900);
+    return `    <item>
+      <g:id>${esc(p.codigo || p.id)}</g:id>
+      <g:title>${cdata(String(p.nombre).slice(0, 150))}</g:title>
+      <g:description>${cdata(desc)}</g:description>
+      <g:link>${BASE_URL}/seo/${slugify(p.nombre)}/</g:link>
+      <g:image_link>${esc(urlImg(fotos[0]))}</g:image_link>
+${fotos.slice(1, 10).map(f => `      <g:additional_image_link>${esc(urlImg(f))}</g:additional_image_link>`).join('\n')}
+      <g:availability>${stockTotal(p) > 0 ? 'in_stock' : 'out_of_stock'}</g:availability>
+      <g:price>${precioNum(p.precio)} COP</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Josep.mobile</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>${cdata(p.categoria || 'Accesorios para celular')}</g:product_type>
+    </item>`;
+});
+fs.writeFileSync(path.join(WEB, 'productos-google.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Josep Mobile - Catálogo</title>
+    <link>${BASE_URL}/</link>
+    <description>Accesorios para celular en Bogotá</description>
+${feedItems.join('\n')}
+  </channel>
+</rss>
+`, 'utf8');
+console.log('productos-google.xml: ' + feedItems.length + ' productos');
+
 // ---- index.html: lista de productos en HTML puro para que Google y las IA la lean (el catalogo normal se pinta con JS) ----
 const INDEX = path.join(WEB, 'index.html');
 const INI = '<!-- CATALOGO-SEO:INICIO -->', FIN = '<!-- CATALOGO-SEO:FIN -->';
