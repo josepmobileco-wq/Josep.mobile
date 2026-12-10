@@ -1965,6 +1965,47 @@ body.con-topbar .modal-backdrop {
     text-decoration: underline;
 }
 
+/* Lista completa de productos (HTML puro para buscadores e IA) */
+.footer-catalogo {
+    max-width: 900px;
+    margin: 0.8rem auto;
+    color: #CBD5E1;
+    font-size: 0.88rem;
+}
+.footer-catalogo summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+.footer-catalogo ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.35rem 1rem;
+    text-align: left;
+}
+.footer-catalogo a { color: #CBD5E1; text-decoration: none; }
+.footer-catalogo a:hover { color: #FFFFFF; text-decoration: underline; }
+.footer-catalogo span { color: #94A3B8; font-size: 0.8rem; }
+
+/* Redes sociales en el pie de página */
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    margin: 1rem auto 0.6rem;
+}
+.footer-redes a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+.footer-redes a:hover { color: var(--accent-light); }
+
 .quick-links {
     display: flex;
     justify-content: center;

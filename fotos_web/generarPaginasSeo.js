@@ -1,4 +1,4 @@
-﻿// Genera paginas individuales (SEO) + sitemap + categorias para cada producto.
+// Genera paginas individuales (SEO) + sitemap + categorias para cada producto.
 // Uso: node generarPaginasSeo.js
 const fs = require('fs');
 const path = require('path');
@@ -12,6 +12,38 @@ const pos = JSON.parse(fs.readFileSync('C:/Users/cris7/OneDrive/Escritorio/Pos J
 const esc = (s) => String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+// ---- Redes sociales y perfiles oficiales (una sola fuente para todas las paginas) ----
+const REDES = [
+    { nombre: 'Instagram', url: 'https://www.instagram.com/josep.mobile/', icono: 'fa-brands fa-instagram' },
+    { nombre: 'TikTok', url: 'https://www.tiktok.com/@josep.mobile', icono: 'fa-brands fa-tiktok' },
+    { nombre: 'WhatsApp', url: 'https://wa.me/573173482040', icono: 'fa-brands fa-whatsapp' },
+    { nombre: 'Google Maps', url: 'https://www.google.com/maps/place/?q=place_id:0x8e3f997dd19de311:0xaccdf9cacd492be6', icono: 'fa-solid fa-location-dot' },
+];
+const redesHtml = () => `
+        <nav class="footer-redes" aria-label="Redes sociales de Josep.mobile">
+            ${REDES.map(r => `<a href="${r.url}" target="_blank" rel="noopener noreferrer me" aria-label="Josep.mobile en ${r.nombre}"><i class="${r.icono}" aria-hidden="true"></i> ${r.nombre}</a>`).join('\n            ')}
+        </nav>`;
+
+// Envio y devoluciones (Google lo pide para mostrar productos gratis en Shopping / resultados enriquecidos)
+const ENVIO_LD = {
+    "@type": "OfferShippingDetails",
+    "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "COP" },
+    "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "CO", "addressRegion": "DC" },
+    "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY" },
+        "transitTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 3, "unitCode": "DAY" }
+    }
+};
+const DEVOLUCION_LD = {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "CO",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 5,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/ReturnShippingFees"
+};
 
 const precioNum = (t) => parseInt(String(t || 0).replace(/[^0-9]/g, ''), 10) || 0;
 const fmtPrecio = (n) => '$' + Number(n || 0).toLocaleString('es-CO');
@@ -97,6 +129,34 @@ function bloqueJsonLd(obj) {
     return JSON.stringify(obj, null, 2);
 }
 
+// Preguntas frecuentes por producto (se muestran en la pagina y van en FAQPage para Google e IA)
+function preguntasDe(p, modelosTxt) {
+    const nombre = p.nombre;
+    return [
+        {
+            q: `¿El ${nombre} es compatible con mi celular?`,
+            a: `Este producto está disponible para las siguientes referencias: ${modelosTxt}. Si tu modelo no aparece en la lista, escríbenos por WhatsApp al +57 317 348 2040 y te confirmamos la compatibilidad antes de comprar.`
+        },
+        {
+            q: `¿Dónde puedo ver el ${nombre} en Bogotá?`,
+            a: `Puedes verlo y comprarlo en persona en nuestra tienda física del Centro Comercial Shangai, Local 1223, San Andresito de la 38, Bogotá. Estamos abiertos todos los días y nuestro equipo te ayuda a elegir la referencia y el color correctos.`
+        },
+        {
+            q: `¿Hacen envíos del ${nombre} a toda Colombia?`,
+            a: `Sí. Hacemos envío el mismo día dentro de Bogotá, gratis en compras superiores a $35.000 COP, y envíos a todo el país. En Bogotá además puedes elegir pago contra entrega.`
+        },
+        {
+            q: `¿Qué garantía tiene el ${nombre}?`,
+            a: `Ofrecemos garantía de 60 días por defectos de fabricación en compras superiores a $30.000 COP. Si el producto llega con algún problema, contáctanos por WhatsApp y lo resolvemos sin complicaciones.`
+        }
+    ];
+}
+
+const modelosDe = (vars) => {
+    const m = [...new Set(vars.map(v => String(v.nombre || '').trim()).filter(Boolean))];
+    return m.length ? m.join(', ') : 'una presentación única';
+};
+
 // ---- Contenido HTML real y unico por producto (evita Thin Content) ----
 function contenidoUnico(p, vars, precioActTexto, hayStock) {
     const nombre = p.nombre;
@@ -121,24 +181,7 @@ function contenidoUnico(p, vars, precioActTexto, hayStock) {
         ['Pago', 'Contra entrega en Bogotá y pagos seguros en línea con Bold']
     ].map(([k, v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join('');
 
-    const preguntas = [
-        {
-            q: `¿El ${nombre} es compatible con mi celular?`,
-            a: `Este producto está disponible para las siguientes referencias: ${modelosTxt}. Si tu modelo no aparece en la lista, escríbenos por WhatsApp al +57 317 348 2040 y te confirmamos la compatibilidad antes de comprar.`
-        },
-        {
-            q: `¿Dónde puedo ver el ${nombre} en Bogotá?`,
-            a: `Puedes verlo y comprarlo en persona en nuestra tienda física del Centro Comercial Shangai, Local 1223, San Andresito de la 38, Bogotá. Estamos abiertos todos los días y nuestro equipo te ayuda a elegir la referencia y el color correctos.`
-        },
-        {
-            q: `¿Hacen envíos del ${nombre} a toda Colombia?`,
-            a: `Sí. Hacemos envío el mismo día dentro de Bogotá, gratis en compras superiores a $35.000 COP, y envíos a todo el país. En Bogotá además puedes elegir pago contra entrega.`
-        },
-        {
-            q: `¿Qué garantía tiene el ${nombre}?`,
-            a: `Ofrecemos garantía de 60 días por defectos de fabricación en compras superiores a $30.000 COP. Si el producto llega con algún problema, contáctanos por WhatsApp y lo resolvemos sin complicaciones.`
-        }
-    ];
+    const preguntas = preguntasDe(p, modelosTxt);
     const faqHtml = preguntas.map(x => `
         <details class="prod-faq-item">
             <summary>${esc(x.q)}</summary>
@@ -267,11 +310,24 @@ function paginaProducto(p) {
             "availability": hayStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             "itemCondition": "https://schema.org/NewCondition",
             "priceValidUntil": new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10),
-            "seller": { "@type": "Organization", "name": "Josep Mobile", "url": BASE_URL + '/' }
+            "seller": { "@type": "Organization", "name": "Josep Mobile", "url": BASE_URL + '/' },
+            "hasMerchantReturnPolicy": DEVOLUCION_LD
         },
         "aggregateRating": undefined
     };
     delete ld.aggregateRating;
+    // Envio gratis en Bogota solo aplica desde $35.000: no se declara envio en productos mas baratos
+    if (precioAct >= 35000) ld.offers.shippingDetails = ENVIO_LD;
+
+    const faqLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": preguntasDe(p, modelosDe(vars)).map(x => ({
+            "@type": "Question",
+            "name": x.q,
+            "acceptedAnswer": { "@type": "Answer", "text": x.a }
+        }))
+    };
     // Precio de referencia (tachado) para los productos con descuento
     if (precioAnt > precioAct) {
         ld.offers.priceSpecification = {
@@ -306,7 +362,7 @@ function paginaProducto(p) {
 <meta name="keywords" content="${esc(p.nombre.toLowerCase())}, ${esc((p.categoria || 'accesorios celular').toLowerCase())}, Bogota, pago contra entrega, envio Colombia">
 <link rel="icon" type="image/jpeg" href="/logojosepmobile.jpeg">
 <link rel="canonical" href="${url}">
-<link rel="stylesheet" href="/style.css?v=202611201000">
+<link rel="stylesheet" href="/style.css?v=202612101200">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Josep.mobile">
@@ -327,6 +383,9 @@ ${bloqueJsonLd(ld)}
 </script>
 <script type="application/ld+json">
 ${bloqueJsonLd(breadcrumb)}
+</script>
+<script type="application/ld+json">
+${bloqueJsonLd(faqLd)}
 </script>
 </head>
 <body class="con-topbar">
@@ -400,6 +459,7 @@ ${bloqueJsonLd(breadcrumb)}
     <div class="footer-container">
         <p>&copy; ${new Date().getFullYear()} Josep.mobile &middot; C.C. Shangai, Local 1223 &middot; San Andresito de la 38, Bogota</p>
         <p><a href="/">Volver al catalogo</a> &middot; <a href="/#contacto">Contacto</a> &middot; <a href="/#nosotros">Nosotros</a></p>
+        ${redesHtml()}
     </div>
 </footer>
 <script>
@@ -450,7 +510,7 @@ for (const p of publicados) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
     PAGES.push({ slug, url });
-    urls.push({ loc: url, changefreq: 'weekly', priority: p.stock > 0 ? '0.8' : '0.4', lastmod: new Date().toISOString().slice(0, 10) });
+    urls.push({ loc: url, changefreq: 'weekly', priority: stockTotal(p) > 0 ? '0.8' : '0.4', lastmod: new Date().toISOString().slice(0, 10), imgs: (p.fotos || []).map(f => `${BASE_URL}/${encodeURI(f)}`) });
 }
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -485,15 +545,19 @@ for (const cp of CAT_PAGINAS) {
 <meta name="keywords" content="${esc(cp.titulo.toLowerCase())}, Bogota, Colombia, pago contra entrega">
 <link rel="icon" type="image/jpeg" href="/logojosepmobile.jpeg">
 <link rel="canonical" href="${url}">
-<link rel="stylesheet" href="/style.css?v=202611201000">
+<link rel="stylesheet" href="/style.css?v=202612101200">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Josep.mobile">
 <meta property="og:title" content="${esc(cp.titulo)} | Josep.mobile">
 <meta property="og:description" content="${esc(cp.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE_URL}/logojosepmobile.jpeg">
+<meta property="og:image" content="${BASE_URL}/${esc((items[0] && (items[0].fotos || [])[0]) || 'logojosepmobile.jpeg')}">
+<meta property="og:locale" content="es_CO">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(cp.titulo)} | Josep.mobile">
+<meta name="twitter:description" content="${esc(cp.desc)}">
+<meta name="twitter:image" content="${BASE_URL}/${esc((items[0] && (items[0].fotos || [])[0]) || 'logojosepmobile.jpeg')}">
 <script type="application/ld+json">
 ${JSON.stringify({
         "@context": "https://schema.org",
@@ -555,6 +619,8 @@ ${JSON.stringify(itemList, null, 2)}
     <div class="footer-container">
         <p>&copy; ${new Date().getFullYear()} Josep.mobile &middot; Bogota, Colombia</p>
         <p><a href="/">Volver al catalogo</a> &middot; <a href="/#contacto">Contacto</a></p>
+        <p>${CAT_PAGINAS.map(c => `<a href="/${c.slug}/">${esc(c.titulo)}</a>`).join(' &middot; ')}</p>
+        ${redesHtml()}
     </div>
 </footer>
 </body>
@@ -566,7 +632,7 @@ ${JSON.stringify(itemList, null, 2)}
 // ---- sitemap.xml ----
 const hoy = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>${BASE_URL}/</loc>
         <lastmod>${hoy}</lastmod>
@@ -577,14 +643,9 @@ ${urls.map(u => `    <url>
         <loc>${u.loc}</loc>
         <lastmod>${u.lastmod}</lastmod>
         <changefreq>${u.changefreq}</changefreq>
-        <priority>${u.priority}</priority>
+        <priority>${u.priority}</priority>${(u.imgs || []).map(im => `
+        <image:image><image:loc>${esc(im)}</image:loc></image:image>`).join('')}
     </url>`).join('\n')}
-    <url>
-        <loc>${BASE_URL}/llms.txt</loc>
-        <lastmod>${hoy}</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.6</priority>
-    </url>
 </urlset>`;
 fs.writeFileSync(path.join(WEB, 'sitemap.xml'), sitemap, 'utf8');
 
@@ -622,15 +683,61 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
 # Resto de rastreadores
 User-agent: *
 Allow: /
 Disallow: /checkout/
 
 Sitemap: ${BASE_URL}/sitemap.xml
-LLM.txt: ${BASE_URL}/llms.txt
+# Resumen para IA: ${BASE_URL}/llms.txt
 `;
 fs.writeFileSync(path.join(WEB, 'robots.txt'), robots, 'utf8');
+
+// ---- llms.txt: resumen del negocio + catalogo completo con precios (para ChatGPT, Claude, Perplexity, Gemini) ----
+const LLMS = path.join(WEB, 'llms.txt');
+const MARCA_LLMS = '## Catálogo completo (actualizado automáticamente)';
+let llms = fs.existsSync(LLMS) ? fs.readFileSync(LLMS, 'utf8') : '# Josep Mobile\n';
+if (llms.includes(MARCA_LLMS)) llms = llms.slice(0, llms.indexOf(MARCA_LLMS));
+llms = llms.trimEnd() + '\n';
+const lineaLlms = (p) => `- [${p.nombre}](${BASE_URL}/seo/${slugify(p.nombre)}/): ${fmtPrecio(p.precio)} COP · ${stockTotal(p) > 0 ? 'disponible' : 'agotado'}${p.corta ? ' · ' + String(p.corta).replace(/\s+/g, ' ').trim().slice(0, 140) : ''}`;
+const grupos = CAT_PAGINAS.map(cp => ({ titulo: cp.titulo, items: publicados.filter(p => categoriaDe(p) === cp.cat) }));
+grupos.push({ titulo: 'Otros accesorios (vidrios, smartwatches y más)', items: publicados.filter(p => !CAT_PAGINAS.some(cp => cp.cat === categoriaDe(p))) });
+llms += `\n${MARCA_LLMS}\nÚltima actualización: ${hoy}. Precios en pesos colombianos (COP).\n` +
+    grupos.filter(g => g.items.length).map(g => `\n### ${g.titulo}\n` + g.items.map(lineaLlms).join('\n')).join('\n') + '\n';
+fs.writeFileSync(LLMS, llms, 'utf8');
+
+// ---- index.html: lista de productos en HTML puro para que Google y las IA la lean (el catalogo normal se pinta con JS) ----
+const INDEX = path.join(WEB, 'index.html');
+const INI = '<!-- CATALOGO-SEO:INICIO -->', FIN = '<!-- CATALOGO-SEO:FIN -->';
+let index = fs.readFileSync(INDEX, 'utf8');
+if (index.includes(INI) && index.includes(FIN)) {
+    const bloque = `${INI}
+        <details class="footer-catalogo">
+            <summary>Ver todos los productos (${publicados.length})</summary>
+            <ul>
+${publicados.map(p => `                <li><a href="/seo/${slugify(p.nombre)}/">${esc(p.nombre)}</a> <span>${esc(fmtPrecio(p.precio))}</span></li>`).join('\n')}
+            </ul>
+        </details>
+        ${FIN}`;
+    index = index.slice(0, index.indexOf(INI)) + bloque + index.slice(index.indexOf(FIN) + FIN.length);
+    fs.writeFileSync(INDEX, index, 'utf8');
+    console.log('index.html: lista de productos actualizada');
+}
 
 console.log('Paginas de producto generadas: ' + PAGES.length);
 console.log('Paginas de categoria generadas: ' + CAT_PAGINAS.length);
