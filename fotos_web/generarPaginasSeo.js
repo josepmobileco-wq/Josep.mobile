@@ -103,13 +103,49 @@ function categoriaDe(p) {
 
 const CAT_PAGINAS = [
     { slug: 'cases-y-fundas-bogota', cat: 'estuches', titulo: 'Cases y Fundas para Celular en Bogotá',
-      desc: 'Cases, fundas y estuches para celular en Bogotá. Silicona, cristal, lujo y magneticos con entrega inmediata. Pago contra entrega y envios a toda Colombia.' },
-    { slug: 'audifonos-bluetooth-bogota', cat: 'audifonos', titulo: 'Audifonos Bluetooth en Bogotá',
-      desc: 'Audifonos Bluetooth, inalambricos y con cancelacion de ruido en Bogotá. Envio rapido, pago contra entrega y garantia por defectos de fabrica.' },
-    { slug: 'power-banks-carga-rapida', cat: 'powerbanks', titulo: 'Power Banks y Carga Rapida',
-      desc: 'Power banks y baterias portatiles con carga rapida. Pagas al recibir en Bogota o recibe en cualquier ciudad de Colombia.' },
-    { slug: 'cargadores-y-accesorios-celular', cat: 'cargadores', titulo: 'Cargadores y Accesorios para Celular',
-      desc: 'Cargadores rapidos, cables y accesorios para celular. Originales y de calidad, con despacho desde Bogota a todo Colombia.' },
+      desc: 'Cases, fundas y estuches para celular en Bogotá: silicona, MagSafe, espejo, diseño y transparentes. Pago contra entrega y envíos a toda Colombia.',
+      guia: [
+        ['Cómo elegir la funda para tu celular', 'Lo primero es la referencia exacta de tu equipo: un iPhone 15 y un iPhone 15 Pro tienen la cámara en distinto lugar, así que una funda de uno no le sirve al otro. En cada producto verás la lista de referencias disponibles; si la tuya no aparece, escríbenos por WhatsApp antes de comprar.'],
+        ['Silicona, MagSafe, espejo o transparente', 'Las fundas de silicona son suaves, antideslizantes y protegen de golpes del día a día. Las MagSafe tienen imán para cargadores inalámbricos, tarjeteros y power banks magnéticos. Las de espejo y las de diseño son para quien quiere un estilo llamativo, y las transparentes dejan ver el color original del celular.'],
+        ['Pruébala en la tienda o recíbela en casa', 'Puedes ver y probar las fundas en nuestro local del Centro Comercial Shangai (Local 1223, San Andresito de la 38) o pedirlas en línea. En Bogotá el envío es gratis desde $35.000 y puedes pagar contra entrega.']
+      ],
+      faq: [
+        ['¿Tienen fundas para iPhone, Samsung, Xiaomi y Motorola?', 'Sí. Cada funda indica las referencias disponibles. Si no encuentras tu modelo, escríbenos por WhatsApp al +57 317 348 2040 y te decimos qué tenemos.'],
+        ['¿Cuánto cuesta una funda?', 'La mayoría de fundas están entre $20.000 y $35.000 COP. El precio exacto de cada una aparece en su página.']
+      ] },
+    { slug: 'audifonos-bluetooth-bogota', cat: 'audifonos', titulo: 'Audífonos Bluetooth en Bogotá',
+      desc: 'Audífonos Bluetooth, inalámbricos, de diadema y de cable en Bogotá. Envío rápido, pago contra entrega y garantía por defectos de fábrica.',
+      guia: [
+        ['Qué tipo de audífonos te conviene', 'Los audífonos inalámbricos tipo in-ear (como los Pro 2, Pro 3 y Serie 4) vienen con estuche de carga y son cómodos para el día a día. Los de diadema cubren toda la oreja y aíslan mejor el ruido. Los open ear se sujetan por fuera del oído, ideales para hacer ejercicio. Y los de cable (plug o Lightning) no necesitan batería.'],
+        ['Compatibilidad', 'Los audífonos Bluetooth funcionan con iPhone, Samsung, Xiaomi, Motorola y cualquier celular con Bluetooth. Los de cable dependen de la entrada de tu equipo: plug de 3,5 mm o Lightning para iPhone.'],
+        ['Garantía y entrega', 'Los audífonos de más de $30.000 tienen 60 días de garantía por defectos de fábrica. Puedes probarlos en nuestra tienda del Centro Comercial Shangai, Local 1223, o recibirlos en casa con envío en Bogotá y a toda Colombia.']
+      ],
+      faq: [
+        ['¿Los audífonos Bluetooth sirven para Android y iPhone?', 'Sí, se conectan por Bluetooth a cualquier celular, tablet o computador compatible.'],
+        ['¿Qué garantía tienen los audífonos?', '60 días por defectos de fábrica en productos de más de $30.000 COP. Escríbenos por WhatsApp con tu comprobante si tienes algún problema.']
+      ] },
+    { slug: 'power-banks-carga-rapida', cat: 'powerbanks', titulo: 'Power Banks y Carga Rápida en Bogotá',
+      desc: 'Power banks y baterías portátiles de 10.000, 20.000 y 30.000 mAh con carga rápida. Pago contra entrega en Bogotá y envíos a toda Colombia.',
+      guia: [
+        ['¿Cuántos mAh necesitas?', 'La capacidad se mide en mAh. Como referencia, un power bank de 10.000 mAh suele cargar un celular promedio unas dos veces; uno de 20.000 mAh, unas cuatro; y uno de 30.000 mAh rinde varios días lejos de un enchufe, ideal para viajes. Entre más mAh, más pesado es el equipo.'],
+        ['Carga rápida y conexiones', 'Fíjate en los vatios (W): un power bank de 20 W o 22,5 W carga tu celular mucho más rápido que uno de 10 W. Revisa también las salidas: USB-C sirve para los celulares recientes y USB-A para cables tradicionales. Los power banks magnéticos se pegan al iPhone con MagSafe y cargan sin cables.'],
+        ['¿Se pueden llevar en avión?', 'En general las aerolíneas permiten power banks en el equipaje de mano (no en la maleta que se documenta), con límites de capacidad. En la ficha de cada producto indicamos si el fabricante lo declara apto para viajes en avión.']
+      ],
+      faq: [
+        ['¿Qué power bank me recomiendan para el día a día?', 'Para uso diario, uno de 10.000 mAh es liviano y suficiente. Si pasas muchas horas fuera de casa o viajas, uno de 20.000 o 30.000 mAh.'],
+        ['¿Hacen envíos de power banks a toda Colombia?', 'Sí. En Bogotá el envío es gratis desde $35.000 con pago contra entrega, y enviamos a cualquier ciudad del país en 2 a 5 días hábiles.']
+      ] },
+    { slug: 'cargadores-y-accesorios-celular', cat: 'cargadores', titulo: 'Cargadores y Accesorios para Celular en Bogotá',
+      desc: 'Cargadores rápidos de 20 W a 45 W, cargadores inalámbricos y accesorios para iPhone y Samsung. Despacho desde Bogotá a toda Colombia.',
+      guia: [
+        ['Cómo elegir un cargador rápido', 'Revisa dos cosas: los vatios y el tipo de conector. Para iPhone recientes, un cargador USB-C de 20 W o más permite carga rápida; los iPhone hasta el 14 usan cable Lightning y desde el 15 usan USB-C. Los Samsung de gama media y alta aprovechan cargadores de 25 W o 45 W.'],
+        ['Cargadores inalámbricos', 'Un cargador inalámbrico 3 en 1 carga al mismo tiempo el celular, el reloj y los audífonos compatibles. Funciona con celulares que tienen carga inalámbrica (Qi o MagSafe).'],
+        ['Garantía y atención', 'Te ayudamos a escoger el cargador correcto para tu equipo en la tienda del Centro Comercial Shangai, Local 1223, o por WhatsApp. Los productos de más de $30.000 tienen 60 días de garantía por defectos de fábrica.']
+      ],
+      faq: [
+        ['¿Qué cargador necesita mi iPhone?', 'Los iPhone hasta el 14 usan Lightning y desde el iPhone 15 usan USB-C. Para carga rápida se recomienda un cargador USB-C de 20 W o más.'],
+        ['¿Un cargador de más vatios daña el celular?', 'No. El celular solo toma la potencia que admite; un cargador de 45 W en un equipo de 25 W carga a 25 W.']
+      ] },
 ];
 
 // ---- Productos publicados, con agotados al final ----
@@ -122,6 +158,21 @@ const publicados = pos
         return a.i - b.i;
     })
     .map(x => x.p);
+
+// ---- Quitar fotos vacias o inexistentes (Google marca imagen rota y puede rechazar el producto) ----
+for (const p of publicados) {
+    if (!Array.isArray(p.fotos)) continue;
+    // Solo se quitan las fotos que existen pero estan vacias (0 bytes). Si una foto no esta en esta carpeta
+    // se deja, porque el POS puede haberla subido directo a GitHub.
+    const buenas = p.fotos.filter(f => {
+        try { return fs.statSync(path.join(WEB, f)).size > 0; }
+        catch (e) { console.warn(`AVISO: "${p.nombre}": la foto ${f} no esta en la carpeta local (se deja igual).`); return true; }
+    });
+    if (buenas.length !== p.fotos.length) {
+        console.warn(`AVISO: "${p.nombre}" tiene fotos vacias: ${p.fotos.filter(f => !buenas.includes(f)).join(', ')}. Reemplazalas en el POS.`);
+        p.fotos = buenas;
+    }
+}
 
 // ---- Generador de paginas ----
 const PAGES = [];
@@ -293,6 +344,12 @@ function paginaProducto(p) {
             </div>
         </div>` : '';
 
+    // Titulo de maximo ~60 caracteres para que Google no lo corte
+    const tituloSeo = (p.nombre + ' | Josep.mobile Bogotá').length <= 60 ? p.nombre + ' | Josep.mobile Bogotá' : p.nombre + ' | Josep.mobile';
+    // Descripcion de 120-160 caracteres: texto del producto + precio + envio
+    let metaDesc = String(p.corta || p.nombre).replace(/\s+/g, ' ').trim();
+    if (metaDesc.length < 120) metaDesc += ` Precio ${fmtPrecio(precioAct)} COP. Envío en Bogotá y a toda Colombia, pago contra entrega.`;
+    if (metaDesc.length > 160) metaDesc = metaDesc.slice(0, 157).replace(/\s+\S*$/, '') + '...';
     const imagenPrincipal = fotos[0] ? `${BASE_URL}/${fotos[0]}` : `${BASE_URL}/logojosepmobile.jpeg`;
 
     const ld = {
@@ -360,8 +417,8 @@ function paginaProducto(p) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<title>${esc(p.nombre)} | Josep.mobile Bogota</title>
-<meta name="description" content="${esc((p.corta || '').slice(0, 155))}">
+<title>${esc(tituloSeo)}</title>
+<meta name="description" content="${esc(metaDesc)}">
 <meta name="keywords" content="${esc(p.nombre.toLowerCase())}, ${esc((p.categoria || 'accesorios celular').toLowerCase())}, Bogota, pago contra entrega, envio Colombia">
 <link rel="icon" type="image/jpeg" href="/logojosepmobile.jpeg">
 <link rel="canonical" href="${url}">
@@ -370,7 +427,7 @@ function paginaProducto(p) {
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Josep.mobile">
 <meta property="og:title" content="${esc(p.nombre)} | Josep.mobile">
-<meta property="og:description" content="${esc((p.corta || '').slice(0, 155))}">
+<meta property="og:description" content="${esc(metaDesc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${imagenPrincipal}">
 <meta property="og:locale" content="es_CO">
@@ -379,7 +436,7 @@ function paginaProducto(p) {
 <meta property="product:availability" content="${hayStock ? 'in stock' : 'out of stock'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.nombre)} | Josep.mobile">
-<meta name="twitter:description" content="${esc((p.corta || '').slice(0, 155))}">
+<meta name="twitter:description" content="${esc(metaDesc)}">
 <meta name="twitter:image" content="${imagenPrincipal}">
 <script type="application/ld+json">
 ${bloqueJsonLd(ld)}
@@ -574,6 +631,13 @@ ${JSON.stringify({
 <script type="application/ld+json">
 ${JSON.stringify(itemList, null, 2)}
 </script>
+<script type="application/ld+json">
+${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": cp.faq.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } }))
+    }, null, 2)}
+</script>
 </head>
 <body class="con-topbar">
 <div class="topbar">
@@ -617,6 +681,14 @@ ${JSON.stringify(itemList, null, 2)}
             </a>
         </div>`).join('')}
     </div>
+    <section class="prod-contenido">
+        ${cp.guia.map(([h, t]) => `<h2>${esc(h)}</h2>
+        <p>${esc(t)}</p>`).join('\n        ')}
+        <h2>Preguntas frecuentes</h2>
+        <div class="prod-faq">
+            ${cp.faq.map(([q, a]) => `<details class="prod-faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n            ')}
+        </div>
+    </section>
 </main>
 <footer class="footer">
     <div class="footer-container">
