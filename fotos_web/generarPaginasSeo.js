@@ -309,6 +309,7 @@ function paginaProducto(p) {
             "price": precioNum(p.precio),
             "availability": hayStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             "itemCondition": "https://schema.org/NewCondition",
+            "validFrom": new Date(Date.now() - 86400000).toLocaleDateString("en-CA", { timeZone: "America/Bogota" }),
             "priceValidUntil": new Date(Date.now() + 365 * 86400000).toISOString().slice(0, 10),
             "seller": { "@type": "Organization", "name": "Josep Mobile", "url": BASE_URL + '/' },
             "hasMerchantReturnPolicy": DEVOLUCION_LD
