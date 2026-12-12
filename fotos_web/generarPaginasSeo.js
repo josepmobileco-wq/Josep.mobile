@@ -26,6 +26,8 @@ const redesHtml = () => `
         </nav>`;
 
 // Envio y devoluciones (Google lo pide para mostrar productos gratis en Shopping / resultados enriquecidos)
+const ENVIO_BOGOTA = 10000;            // costo de envio en Bogota para compras menores de $35.000
+const envioLd = (precio) => ({ ...ENVIO_LD, "shippingRate": { "@type": "MonetaryAmount", "value": precio >= 35000 ? 0 : ENVIO_BOGOTA, "currency": "COP" } });
 const ENVIO_LD = {
     "@type": "OfferShippingDetails",
     "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "COP" },
@@ -317,8 +319,8 @@ function paginaProducto(p) {
         "aggregateRating": undefined
     };
     delete ld.aggregateRating;
-    // Envio gratis en Bogota solo aplica desde $35.000: no se declara envio en productos mas baratos
-    if (precioAct >= 35000) ld.offers.shippingDetails = ENVIO_LD;
+        // Bogota: gratis desde $35.000, $10.000 por debajo
+    ld.offers.shippingDetails = envioLd(precioAct);
 
     const faqLd = {
         "@context": "https://schema.org",
