@@ -174,6 +174,21 @@ for (const p of publicados) {
     }
 }
 
+// ---- Medicion: Google Analytics 4 + Meta Pixel (los mismos IDs de la pagina de inicio) ----
+const TRACKING_HEAD = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-GS9JQP5RY7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-GS9JQP5RY7');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1745334873241709');
+fbq('track', 'PageView');
+function pixelTrack(n, d) { try { fbq('track', n, d || {}); } catch (e) {} try { gtag('event', n, d || {}); } catch (e) {} }
+// Clic en cualquier enlace de WhatsApp = evento Contact (igual que en la pagina de inicio)
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (a) pixelTrack('Contact', { page_path: location.pathname }); });
+</script>`;
+
 // ---- Generador de paginas ----
 const PAGES = [];
 const urls = [];
@@ -415,6 +430,7 @@ function paginaProducto(p) {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+${TRACKING_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>${esc(tituloSeo)}</title>
@@ -535,6 +551,7 @@ ${bloqueJsonLd(faqLd)}
     // Selector de referencia / color: actualiza precio y enlace de WhatsApp
     var precioBase = ${precioNum(p.precio)};
     var nombreBase = ${JSON.stringify(p.nombre)};
+    pixelTrack('ViewContent', { content_ids: [${JSON.stringify(String(p.id))}], content_name: nombreBase, value: precioBase, currency: 'COP' });
     var btn = document.getElementById('btn-comprar');
     function seleccionar(nombre, precio, url) {
         var el = document.getElementById('prod-precio');
@@ -598,6 +615,7 @@ for (const cp of CAT_PAGINAS) {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+${TRACKING_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>${esc(cp.titulo)} | Josep.mobile</title>
