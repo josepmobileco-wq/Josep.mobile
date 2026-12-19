@@ -39,12 +39,11 @@
       ],
       "total": 75000,
       "cliente": {
-        "nombre": "Samuel GUEVARA",
-        "ciudad": "Bogotá D.C."
+        "nombre": "Samuel GUEVARA"
       },
       "validacion": "ok",
       "estado": "contraentrega",
-      "aplicado": false,
+      "aplicado": true,
       "paymentId": null,
       "metodo": null,
       "fecha": "2026-12-19T00:05:10.507Z"
@@ -67,12 +66,11 @@
       ],
       "total": 195000,
       "cliente": {
-        "nombre": "Samuel GUEVARA",
-        "ciudad": "Bogotá D.C."
+        "nombre": "Samuel GUEVARA"
       },
       "validacion": "ok",
       "estado": "pagado",
-      "aplicado": false,
+      "aplicado": true,
       "paymentId": "CNP9C384FB4UI",
       "metodo": "CARD_WEB",
       "fecha": "2026-12-19T00:07:16.939Z",
