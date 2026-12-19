@@ -1,6 +1,33 @@
 {
   "pedidos": [
     {
+      "orderId": "JM-1797638684019-xm1j",
+      "items": [
+        {
+          "id": "airpods-pro-3",
+          "nombre": "Audífonos Bluetooth Pro 3",
+          "cantidad": 1,
+          "precioNum": 75000
+        }
+      ],
+      "total": 75000,
+      "cliente": {
+        "nombre": "Samuel GUEVARA",
+        "telefono": "3172700343",
+        "correo": "bartguevara2006@gmail.com",
+        "direccion": "cra 92 # 151b-86, torre 1 apto 501",
+        "ciudad": "Bogotá D.C.",
+        "depto": "Cundinamarca",
+        "notas": "dejar en porteria"
+      },
+      "validacion": "ok",
+      "estado": "pendiente",
+      "aplicado": false,
+      "paymentId": null,
+      "metodo": null,
+      "fecha": "2026-12-19T00:04:45.878Z"
+    },
+    {
       "orderId": "JM-1794628659426-3f7q",
       "items": [
         {
