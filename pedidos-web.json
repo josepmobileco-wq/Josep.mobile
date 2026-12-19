@@ -28,6 +28,28 @@
       "fecha": "2026-12-19T00:04:45.878Z"
     },
     {
+      "orderId": "JM-1797638709488-wp0o",
+      "items": [
+        {
+          "id": "airpods-pro-3",
+          "nombre": "Audífonos Bluetooth Pro 3",
+          "cantidad": 1,
+          "precioNum": 75000
+        }
+      ],
+      "total": 75000,
+      "cliente": {
+        "nombre": "Samuel GUEVARA",
+        "ciudad": "Bogotá D.C."
+      },
+      "validacion": "ok",
+      "estado": "contraentrega",
+      "aplicado": false,
+      "paymentId": null,
+      "metodo": null,
+      "fecha": "2026-12-19T00:05:10.507Z"
+    },
+    {
       "orderId": "JM-1794628659426-3f7q",
       "items": [
         {
