@@ -46,7 +46,8 @@
       "aplicado": true,
       "paymentId": null,
       "metodo": null,
-      "fecha": "2026-12-19T00:05:10.507Z"
+      "fecha": "2026-12-19T00:05:10.507Z",
+      "estadoEnvio": "fallido"
     },
     {
       "orderId": "JM-1797638835704-8lqc",
