@@ -1,31 +1,26 @@
 {
   "pedidos": [
     {
-      "orderId": "JM-1797638684019-xm1j",
+      "orderId": "JM-1798319245828-u5yu",
       "items": [
         {
-          "id": "airpods-pro-3",
-          "nombre": "Audífonos Bluetooth Pro 3",
+          "id": "airpods-pro-3-Traductores",
+          "nombre": "Audífonos Bluetooth Pro 3 con Traducción",
           "cantidad": 1,
-          "precioNum": 75000
+          "precioNum": 85000
         }
       ],
-      "total": 75000,
+      "total": 85000,
       "cliente": {
-        "nombre": "Samuel GUEVARA",
-        "telefono": "3172700343",
-        "correo": "bartguevara2006@gmail.com",
-        "direccion": "cra 92 # 151b-86, torre 1 apto 501",
-        "ciudad": "Bogotá D.C.",
-        "depto": "Cundinamarca",
-        "notas": "dejar en porteria"
+        "nombre": "Sebastian Sanchez",
+        "ciudad": "Bogotá"
       },
       "validacion": "ok",
-      "estado": "pendiente",
+      "estado": "contraentrega",
       "aplicado": false,
       "paymentId": null,
       "metodo": null,
-      "fecha": "2026-12-19T00:04:45.878Z"
+      "fecha": "2026-12-26T21:07:26.718Z"
     },
     {
       "orderId": "JM-1797638709488-wp0o",
