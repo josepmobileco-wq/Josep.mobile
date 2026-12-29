@@ -668,6 +668,13 @@ body.con-topbar .modal-backdrop {
     display: block;
 }
 
+/* foto principal: cuadrada y sin deformar */
+.prod-gallery > img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+}
+
 .prod-thumbs {
     display: flex;
     gap: 8px;

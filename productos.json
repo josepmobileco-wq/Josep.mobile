@@ -5010,5 +5010,19 @@
         ]
       }
     ]
+  },
+  {
+    "id": "audifonos-open-ear-traduccion-ia-yyk-q39",
+    "nombre": "Audífonos Open Ear con Traducción IA YYK-Q39",
+    "precio": "$75.000 COP",
+    "corta": "Audífonos abiertos que no tapan el oído, con traducción en tiempo real desde una app gratuita.",
+    "detalles": "Escucha tu música sin taparte los oídos: se ajustan por fuera de la oreja y son cómodos para trabajar, caminar o entrenar. Con la aplicación gratuita en tu celular, traducen conversaciones en tiempo real a más de 100 idiomas. El estuche tiene pantalla LED que muestra la batería y carga por USB-C en 2 horas. Parlantes de 14,2 mm y alcance de 10 metros. Incluye audífonos, estuche de carga, cable y manual.",
+    "fotos": [
+      "audifonosergonomicos1.jpeg",
+      "audifonosergonomicos3.jpeg",
+      "audifonosergonomicos2.jpeg"
+    ],
+    "stock": 2,
+    "categoria": "Audífonos Bluetooth"
   }
 ]
