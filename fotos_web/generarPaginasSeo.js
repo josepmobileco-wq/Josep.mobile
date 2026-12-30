@@ -186,11 +186,11 @@ const PANTALLAS = { // pulgadas (dato del fabricante) y forma del frente
     'iPhone 16e': ['6,1', 'notch'], 'iPhone 16': ['6,1', 'isla'], 'iPhone 16 Plus': ['6,7', 'isla'], 'iPhone 16 Pro': ['6,3', 'isla'], 'iPhone 16 Pro Max': ['6,9', 'isla'],
     'iPhone 17e': ['6,1', ''], 'iPhone 17': ['6,3', 'isla'], 'iPhone 17 Pro': ['6,3', 'isla'], 'iPhone 17 Pro Max': ['6,9', 'isla'],
     'Samsung A05': ['6,7', ''], 'Samsung A12': ['6,5', ''], 'Samsung A16': ['6,7', ''], 'Samsung A35': ['6,6', ''],
-    'Motorola G24': ['6,6', '']
+    'Motorola G24': ['6,6', ''], 'Redmi Note 12': ['6,7', '']
 };
 // "IP 17 E" -> "iPhone 17e", "SAMSUNG A12" -> "Samsung A12"
 const nombreModelo = (n) => String(n || '').trim().replace(/\s+/g, ' ')
-    .replace(/^(iphone|ip)\s*/i, 'iPhone ').replace(/^samsung/i, 'Samsung').replace(/^motorola/i, 'Motorola')
+    .replace(/^(iphone|ip)\s*/i, 'iPhone ').replace(/^samsung/i, 'Samsung').replace(/^motorola/i, 'Motorola').replace(/^note 12$/i, 'Redmi Note 12')
     .replace(/^(iPhone \d+)\s*e$/i, '$1e');
 const listaY = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
 
@@ -231,6 +231,7 @@ function preguntasVidrio(p) {
     let cual = `Este vidrio es para ${modelo}, con pantalla de ${pulgadas} pulgadas${frente === 'isla' ? ' e isla dinámica' : frente === 'notch' ? ' y muesca (notch) arriba' : ''}.`;
     if (hermanos.length) cual += ` No lo confundas con ${listaY(hermanos)}: cada uno se pide por su nombre exacto.`;
     if (modelo === 'Samsung A05') cual += ' El Samsung A05s es otro modelo.';
+    if (modelo === 'Redmi Note 12') cual += ' El Redmi Note 12S y los Redmi Note 12 Pro son otros modelos.';
     cual += esIphone ? ' Para confirmar tu modelo entra a Ajustes > General > Información.' : ' Para confirmar tu modelo entra a Ajustes > Acerca del teléfono.';
     return [
         { q: `¿Cómo sé si este vidrio le sirve a mi ${modelo}?`, a: cual },
