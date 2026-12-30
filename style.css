@@ -740,6 +740,8 @@ body.con-topbar .modal-backdrop {
     gap: 7px;
 }
 
+.prod-refs-lista a { text-decoration: none; }
+.prod-refs-lista a,
 .prod-refs-lista button {
     border: 2px solid #CBD5E1;
     background: #FFFFFF;
@@ -754,6 +756,7 @@ body.con-topbar .modal-backdrop {
     min-height: 40px;
 }
 
+.prod-refs-lista a:hover,
 .prod-refs-lista button:hover {
     border-color: var(--accent-light);
     color: var(--accent-light);

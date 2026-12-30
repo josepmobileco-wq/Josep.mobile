@@ -22,7 +22,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
 <meta name="keywords" content="estuche espejo, estuches para celular, Bogota, pago contra entrega, envio Colombia">
 <link rel="icon" type="image/jpeg" href="/logojosepmobile.jpeg">
 <link rel="canonical" href="https://josepmobile.com/seo/estuche-espejo/">
-<link rel="stylesheet" href="/style.css?v=202612291800">
+<link rel="stylesheet" href="/style.css?v=202612292000">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Josep.mobile">
@@ -63,7 +63,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
     "validFrom": "2026-12-28",
-    "priceValidUntil": "2027-12-29",
+    "priceValidUntil": "2027-12-30",
     "seller": {
       "@type": "Organization",
       "name": "Josep Mobile",
@@ -339,12 +339,13 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
             var nombre = b.getAttribute('data-nombre');
             var precio = b.getAttribute('data-precio');
             var stock = parseInt(b.getAttribute('data-stock') || '0', 10);
+            if (b.getAttribute('data-foto')) img.src = b.getAttribute('data-foto');
             var stockEl = document.querySelector('.prod-stock');
             if (stockEl) {
                 stockEl.textContent = stock > 0 ? 'Disponible para entrega inmediata' : 'Agotado - avisanos cuando llegue';
                 stockEl.className = 'prod-stock ' + (stock > 0 ? 'disponible' : 'agotado');
             }
-            seleccionar(nombre, precio, 'https://wa.me/573173482040?text=' + encodeURIComponent('Hola! Quiero el ' + nombre + ' (' + precio + ')'));
+            seleccionar(nombre, precio, 'https://wa.me/573173482040?text=' + encodeURIComponent('Hola! Quiero el ' + nombreBase + ' - ' + nombre + ' (' + precio + ')'));
         });
     });
 })();

@@ -174,6 +174,95 @@ for (const p of publicados) {
     }
 }
 
+// ---- Vidrios: una pagina por modelo de celular, sacada de las referencias de "Vidrio 5D" del POS.
+// No se agregan a la pagina de inicio (para no hacerla mas pesada): se llega desde /seo/vidrio-5d/, Google y el sitemap.
+const VIDRIO_ID = 'vidrio-5d';
+const PANTALLAS = { // pulgadas (dato del fabricante) y forma del frente
+    'iPhone XS': ['5,8', 'notch'], 'iPhone 11': ['6,1', 'notch'],
+    'iPhone 12 Mini': ['5,4', 'notch'], 'iPhone 12': ['6,1', 'notch'], 'iPhone 12 Pro': ['6,1', 'notch'], 'iPhone 12 Pro Max': ['6,7', 'notch'],
+    'iPhone 13': ['6,1', 'notch'], 'iPhone 13 Pro': ['6,1', 'notch'], 'iPhone 13 Pro Max': ['6,7', 'notch'],
+    'iPhone 14': ['6,1', 'notch'], 'iPhone 14 Pro': ['6,1', 'isla'], 'iPhone 14 Pro Max': ['6,7', 'isla'],
+    'iPhone 15': ['6,1', 'isla'], 'iPhone 15 Plus': ['6,7', 'isla'], 'iPhone 15 Pro': ['6,1', 'isla'], 'iPhone 15 Pro Max': ['6,7', 'isla'],
+    'iPhone 16e': ['6,1', 'notch'], 'iPhone 16': ['6,1', 'isla'], 'iPhone 16 Plus': ['6,7', 'isla'], 'iPhone 16 Pro': ['6,3', 'isla'], 'iPhone 16 Pro Max': ['6,9', 'isla'],
+    'iPhone 17e': ['6,1', ''], 'iPhone 17': ['6,3', 'isla'], 'iPhone 17 Pro': ['6,3', 'isla'], 'iPhone 17 Pro Max': ['6,9', 'isla'],
+    'Samsung A05': ['6,7', ''], 'Samsung A12': ['6,5', ''], 'Samsung A16': ['6,7', ''], 'Samsung A35': ['6,6', ''],
+    'Motorola G24': ['6,6', '']
+};
+// "IP 17 E" -> "iPhone 17e", "SAMSUNG A12" -> "Samsung A12"
+const nombreModelo = (n) => String(n || '').trim().replace(/\s+/g, ' ')
+    .replace(/^(iphone|ip)\s*/i, 'iPhone ').replace(/^samsung/i, 'Samsung').replace(/^motorola/i, 'Motorola')
+    .replace(/^(iPhone \d+)\s*e$/i, '$1e');
+const listaY = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+
+const vidrioBase = publicados.find(p => p.id === VIDRIO_ID);
+const VIDRIOS = !vidrioBase ? [] : (vidrioBase.variantes || []).map(v => {
+    const modelo = nombreModelo(v.nombre);
+    if (!PANTALLAS[modelo]) { console.warn(`AVISO: vidrio "${v.nombre}" sin pagina propia: falta el modelo exacto en PANTALLAS.`); return null; }
+    const [pulgadas, frente] = PANTALLAS[modelo];
+    return {
+        id: `${VIDRIO_ID}::${v.id}`,
+        nombre: `Vidrio Templado para ${modelo}`,
+        precio: precioVariante(vidrioBase, v),
+        categoria: vidrioBase.categoria,
+        codigo: v.codigo,
+        corta: `Vidrio templado para ${modelo} en versión 5D o Antiespía, con pegamento completo y bordes redondeados.`,
+        detalles: `Hecho para la pantalla de ${pulgadas} pulgadas del ${modelo}. Elige 5D si quieres ver la pantalla con total claridad, o Antiespía si prefieres que quien está a tu lado la vea oscura. Los dos tienen pegamento completo y protegen de golpes y rayones.`,
+        fotos: ['vidriotemplado1.jpg', 'antiespia1.jpg'],
+        variantes: (v.colores || []).map(c => ({ id: c.id, nombre: c.nombre, stock: c.stock, precio: precioColor(vidrioBase, v, c), foto: c.foto || 'vidriotemplado1.jpg' })),
+        vidrio: { modelo, pulgadas, frente, varId: v.id }
+    };
+}).filter(Boolean);
+const enlacesVidrios = (actual) => VIDRIOS.filter(x => x !== actual).sort((a, b) => a.vidrio.modelo.localeCompare(b.vidrio.modelo, 'es', { numeric: true })).map(x => `<a href="/seo/${slugify(x.nombre)}/">${esc(x.vidrio.modelo)}</a>`).join('');
+
+// Fundas publicadas y con stock que sirven para el mismo modelo
+function fundasPara(modelo) {
+    const norm = (t) => String(t || '').toLowerCase().replace(/\b(ip|iphone)\s*(?=\d|x)/g, 'iphone ').replace(/case (?=\d)/, 'case iphone ');
+    const buscado = modelo === 'Motorola G24' ? 'g24' : modelo.toLowerCase();
+    const re = new RegExp('\\b' + buscado + '(?!\\s*(pro|plus|max|mini|e\\b|\\+|\\d))');
+    return publicados.filter(p => categoriaDe(p) === 'estuches' && stockTotal(p) > 0 &&
+        (re.test(norm(p.nombre)) || (p.variantes || []).some(v => stockVariante(v) > 0 && re.test(norm(v.nombre)))));
+}
+
+function preguntasVidrio(p) {
+    const { modelo, pulgadas, frente } = p.vidrio;
+    const esIphone = /^iPhone/.test(modelo);
+    const gen = (modelo.match(/^iPhone \d+/) || [])[0];
+    const hermanos = gen ? VIDRIOS.map(x => x.vidrio.modelo).filter(m => m !== modelo && new RegExp('^' + gen + '(\\D|$)').test(m)).sort() : [];
+    let cual = `Este vidrio es para ${modelo}, con pantalla de ${pulgadas} pulgadas${frente === 'isla' ? ' e isla dinámica' : frente === 'notch' ? ' y muesca (notch) arriba' : ''}.`;
+    if (hermanos.length) cual += ` No lo confundas con ${listaY(hermanos)}: cada uno se pide por su nombre exacto.`;
+    if (modelo === 'Samsung A05') cual += ' El Samsung A05s es otro modelo.';
+    cual += esIphone ? ' Para confirmar tu modelo entra a Ajustes > General > Información.' : ' Para confirmar tu modelo entra a Ajustes > Acerca del teléfono.';
+    return [
+        { q: `¿Cómo sé si este vidrio le sirve a mi ${modelo}?`, a: cual },
+        { q: `¿Cuál es la diferencia entre el vidrio 5D y el Antiespía para ${modelo}?`, a: 'El 5D es transparente y deja ver la pantalla con total claridad. El Antiespía oscurece la pantalla cuando se mira de lado, para que solo tú veas el contenido; por ese filtro la pantalla se ve un poco menos brillante.' },
+        { q: `¿Cuánto cuesta el vidrio para ${modelo}?`, a: `Cuesta ${fmtPrecio(p.precio)} COP. El envío en Bogotá vale ${fmtPrecio(ENVIO_BOGOTA)} y es gratis en compras desde $35.000, por ejemplo si lo pides junto con una funda. También hacemos envíos a toda Colombia.` },
+        { q: `¿Dónde consigo el vidrio para ${modelo} en Bogotá?`, a: 'En nuestra tienda del Centro Comercial Shangai, Local 1223, San Andresito de la 38. También puedes pedirlo por WhatsApp al +57 317 348 2040 y pagar contra entrega en Bogotá.' }
+    ];
+}
+
+function contenidoVidrio(p) {
+    const { modelo, pulgadas, frente } = p.vidrio;
+    const tipos = p.variantes.filter(v => stockVariante(v) > 0).map(v => v.nombre);
+    const specs = [
+        ['Modelo', modelo], ['Pantalla', pulgadas + ' pulgadas'],
+        ...(frente ? [['Frente del celular', frente === 'isla' ? 'Isla dinámica' : 'Muesca (notch)']] : []),
+        ['Tipos disponibles', tipos.length ? listaY(tipos) : 'Agotado por ahora'],
+        ['Precio', fmtPrecio(p.precio) + ' COP'], ['Pegamento', 'Completo'], ['Bordes', 'Redondeados']
+    ].map(([k, v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join('');
+    return `
+        <section class="prod-contenido">
+            <h2>Datos del vidrio para ${esc(modelo)}</h2>
+            <ul class="prod-specs">${specs}</ul>
+            <p>Las fotos son de referencia: recibes el vidrio con la forma del ${esc(modelo)}.</p>
+            <h2>Preguntas frecuentes</h2>
+            <div class="prod-faq">${preguntasVidrio(p).map(x => `
+                <details class="prod-faq-item"><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}
+            </div>
+            <h2>Vidrios para otros modelos</h2>
+            <div class="prod-refs-lista">${enlacesVidrios(p)}</div>
+        </section>`;
+}
+
 // ---- Medicion: Google Analytics 4 + Meta Pixel (los mismos IDs de la pagina de inicio) ----
 const TRACKING_HEAD = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-GS9JQP5RY7"></script>
 <script>
@@ -199,6 +288,7 @@ function bloqueJsonLd(obj) {
 
 // Preguntas frecuentes por producto (se muestran en la pagina y van en FAQPage para Google e IA)
 function preguntasDe(p, modelosTxt) {
+    if (p.vidrio) return preguntasVidrio(p);
     const nombre = p.nombre;
     return [
         {
@@ -227,6 +317,7 @@ const modelosDe = (vars) => {
 
 // ---- Contenido HTML real y unico por producto (evita Thin Content) ----
 function contenidoUnico(p, vars, precioActTexto, hayStock) {
+    if (p.vidrio) return contenidoVidrio(p);
     const nombre = p.nombre;
     const categoria = p.categoria || 'Accesorios para celular';
     const corta = (p.corta || '').trim();
@@ -286,16 +377,24 @@ function paginaProducto(p) {
 
     // Selector de referencia/color
     let refsHtml = '';
-    if (vars.length > 1) {
+    if (p.id === VIDRIO_ID) {
+        // Pagina general: cada modelo lleva a su propia pagina; los que no tienen pagina se piden por WhatsApp
+        const sinPagina = vars.filter(v => stockVariante(v) > 0 && !VIDRIOS.some(x => x.vidrio.varId === v.id));
+        refsHtml = `
+            <div class="prod-refs">
+                <h2>Elige tu modelo de celular</h2>
+                <div class="prod-refs-lista">${enlacesVidrios()}${sinPagina.map(v => `<a href="https://wa.me/573173482040?text=${encodeURIComponent('Hola! Quiero el Vidrio 5D para ' + v.nombre)}" target="_blank" rel="noopener noreferrer">${esc(v.nombre)}</a>`).join('')}</div>
+            </div>`;
+    } else if (vars.length > 1) {
         const esColorSel = tipo === 'color';
         const botones = vars.map(v => {
             const st = stockVariante(v);
             const sel = st > 0 ? '' : ' disabled';
-            return `<button type="button" class="prod-ref-btn" data-slug="${esc(slug)}" data-var="${esc(v.id)}" data-nombre="${esc(v.nombre)}" data-precio="${esc(fmtPrecio(precioVariante(p, v)))}" data-stock="${st}"${sel}>${esc(v.nombre)}${st <= 0 ? ' (agotado)' : ''}</button>`;
+            return `<button type="button" class="prod-ref-btn" data-slug="${esc(slug)}" data-var="${esc(v.id)}" data-nombre="${esc(v.nombre)}" data-precio="${esc(fmtPrecio(precioVariante(p, v)))}" data-stock="${st}"${p.vidrio ? ` data-foto="/${esc(v.foto)}"` : ''}${sel}>${esc(v.nombre)}${st <= 0 ? ' (agotado)' : ''}</button>`;
         }).join('');
         refsHtml = `
             <div class="prod-refs">
-                <h2>${esColorSel ? 'Elige tu color' : 'Elige tu referencia (modelo de celular)'}</h2>
+                <h2>${p.vidrio ? 'Elige el tipo de vidrio' : esColorSel ? 'Elige tu color' : 'Elige tu referencia (modelo de celular)'}</h2>
                 <div class="prod-refs-lista">${botones}</div>
             </div>`;
     }
@@ -323,7 +422,7 @@ function paginaProducto(p) {
     // Selector de color (2do nivel) si aplica
     let colorHtml = '';
     const conColores = vars.filter(v => Array.isArray(v.colores) && v.colores.length >= 2);
-    if (conColores.length) {
+    if (conColores.length && p.id !== VIDRIO_ID) {
         const v0 = conColores[0];
         const sw = v0.colores.map(c => {
             const st = Number(c.stock) || 0;
@@ -336,7 +435,7 @@ function paginaProducto(p) {
             </div>`;
     }
 
-    let relacionados = publicados
+    let relacionados = p.vidrio ? fundasPara(p.vidrio.modelo).slice(0, 4) : publicados
         .filter(x => x.id !== p.id && categoriaDe(x) === categoriaDe(p))
         .slice(0, 4);
     // Si la categoria tiene pocos productos, completar con otros del catalogo
@@ -360,7 +459,8 @@ function paginaProducto(p) {
         </div>` : '';
 
     // Titulo de maximo ~60 caracteres para que Google no lo corte
-    const tituloSeo = (p.nombre + ' | Josep.mobile Bogotá').length <= 60 ? p.nombre + ' | Josep.mobile Bogotá' : p.nombre + ' | Josep.mobile';
+    let tituloSeo = (p.nombre + ' | Josep.mobile Bogotá').length <= 60 ? p.nombre + ' | Josep.mobile Bogotá' : p.nombre + ' | Josep.mobile';
+    if (p.vidrio) tituloSeo = `Vidrio ${p.vidrio.modelo}: 5D y Antiespía | Josep.mobile`;
     // Descripcion de 120-160 caracteres: texto del producto + precio + envio
     let metaDesc = String(p.corta || p.nombre).replace(/\s+/g, ' ').trim();
     if (metaDesc.length < 120) metaDesc += ` Precio ${fmtPrecio(precioAct)} COP. Envío en Bogotá y a toda Colombia, pago contra entrega.`;
@@ -418,7 +518,7 @@ function paginaProducto(p) {
         "@type": "BreadcrumbList",
         "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Inicio", "item": BASE_URL + '/' },
-            { "@type": "ListItem", "position": 2, "name": 'Productos', "item": BASE_URL + '/#productos' },
+            (p.vidrio ? { "@type": "ListItem", "position": 2, "name": 'Vidrio 5D', "item": BASE_URL + '/seo/vidrio-5d/' } : { "@type": "ListItem", "position": 2, "name": 'Productos', "item": BASE_URL + '/#productos' }),
             { "@type": "ListItem", "position": 3, "name": p.nombre, "item": url }
         ]
     };
@@ -438,7 +538,7 @@ ${TRACKING_HEAD}
 <meta name="keywords" content="${esc(p.nombre.toLowerCase())}, ${esc((p.categoria || 'accesorios celular').toLowerCase())}, Bogota, pago contra entrega, envio Colombia">
 <link rel="icon" type="image/jpeg" href="/logojosepmobile.jpeg">
 <link rel="canonical" href="${url}">
-<link rel="stylesheet" href="/style.css?v=202612291800">
+<link rel="stylesheet" href="/style.css?v=202612292000">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Josep.mobile">
@@ -491,7 +591,7 @@ ${bloqueJsonLd(faqLd)}
 </header>
 <main class="prod-page">
     <nav class="prod-breadcrumb" aria-label="Ruta de navegacion">
-        <a href="/">Inicio</a> &rsaquo; <a href="/#productos">Productos</a> &rsaquo; ${esc(p.nombre)}
+        <a href="/">Inicio</a> &rsaquo; ${p.vidrio ? '<a href="/seo/vidrio-5d/">Vidrio 5D</a>' : '<a href="/#productos">Productos</a>'} &rsaquo; ${esc(p.nombre)}
     </nav>
     <div class="prod-layout">
         <div class="prod-gallery">
@@ -565,12 +665,13 @@ ${bloqueJsonLd(faqLd)}
             var nombre = b.getAttribute('data-nombre');
             var precio = b.getAttribute('data-precio');
             var stock = parseInt(b.getAttribute('data-stock') || '0', 10);
+            if (b.getAttribute('data-foto')) img.src = b.getAttribute('data-foto');
             var stockEl = document.querySelector('.prod-stock');
             if (stockEl) {
                 stockEl.textContent = stock > 0 ? 'Disponible para entrega inmediata' : 'Agotado - avisanos cuando llegue';
                 stockEl.className = 'prod-stock ' + (stock > 0 ? 'disponible' : 'agotado');
             }
-            seleccionar(nombre, precio, 'https://wa.me/573173482040?text=' + encodeURIComponent('Hola! Quiero el ' + nombre + ' (' + precio + ')'));
+            seleccionar(nombre, precio, 'https://wa.me/573173482040?text=' + encodeURIComponent('Hola! Quiero el ' + nombreBase + ' - ' + nombre + ' (' + precio + ')'));
         });
     });
 })();
@@ -581,7 +682,7 @@ ${bloqueJsonLd(faqLd)}
 }
 
 // ---- Generar paginas de producto ----
-for (const p of publicados) {
+for (const p of publicados.concat(VIDRIOS)) {
     const { slug, url, html } = paginaProducto(p);
     const dir = path.join(OUT, slug);
     fs.mkdirSync(dir, { recursive: true });
@@ -623,7 +724,7 @@ ${TRACKING_HEAD}
 <meta name="keywords" content="${esc(cp.titulo.toLowerCase())}, Bogota, Colombia, pago contra entrega">
 <link rel="icon" type="image/jpeg" href="/logojosepmobile.jpeg">
 <link rel="canonical" href="${url}">
-<link rel="stylesheet" href="/style.css?v=202612291800">
+<link rel="stylesheet" href="/style.css?v=202612292000">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Josep.mobile">
@@ -812,12 +913,13 @@ const grupos = CAT_PAGINAS.map(cp => ({ titulo: cp.titulo, items: publicados.fil
 grupos.push({ titulo: 'Otros accesorios (vidrios, smartwatches y más)', items: publicados.filter(p => !CAT_PAGINAS.some(cp => cp.cat === categoriaDe(p))) });
 llms += `\n${MARCA_LLMS}\nÚltima actualización: ${hoy}. Precios en pesos colombianos (COP).\n` +
     grupos.filter(g => g.items.length).map(g => `\n### ${g.titulo}\n` + g.items.map(lineaLlms).join('\n')).join('\n') + '\n';
+if (VIDRIOS.length) llms += `\n### Vidrios templados por modelo (5D o Antiespía)\n` + VIDRIOS.map(p => `- [${p.nombre}](${BASE_URL}/seo/${slugify(p.nombre)}/): ${fmtPrecio(p.precio)} COP · ${stockTotal(p) > 0 ? 'disponible' : 'agotado'}`).join('\n') + '\n';
 fs.writeFileSync(LLMS, llms, 'utf8');
 
 // ---- productos-google.xml: feed para Google Merchant Center (Shopping gratis). Google lo descarga solo cada dia ----
 const cdata = (t) => '<![CDATA[' + String(t == null ? '' : t).replace(/]]>/g, ']]]]><![CDATA[>') + ']]>';
 const urlImg = (f) => `${BASE_URL}/${encodeURI(f)}`;
-const feedItems = publicados.filter(p => precioNum(p.precio) > 0 && (p.fotos || []).length).map(p => {
+const feedItems = publicados.concat(VIDRIOS).filter(p => precioNum(p.precio) > 0 && (p.fotos || []).length).map(p => {
     const fotos = p.fotos || [];
     const desc = String(p.detalles || p.corta || p.nombre).replace(/\s+/g, ' ').trim().slice(0, 4900);
     return `    <item>

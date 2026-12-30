@@ -694,7 +694,7 @@ document.addEventListener('click', (e) => {
                 const st = Number(c.stock) || 0;
                 const sel = col && c.id === col.id ? ' seleccionado' : '';
                 const cara = c.foto
-                    ? `<img src="${esc(c.foto)}" alt="${esc(c.nombre)}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">`
+                    ? `<img loading="lazy" src="${esc(c.foto)}" alt="${esc(c.nombre)}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">`
                     : esc(c.nombre);
                 return `<button type="button" class="color-opt${sel}" data-parent="${esc(parent)}" data-var-id="${esc(varId)}" data-color-id="${esc(c.id)}" data-color-nombre="${esc(c.nombre)}" data-color-precio="${esc(c.precio || v.precio)}" data-color-stock="${st}" data-color-foto="${esc(c.foto || v.foto || '')}" title="${esc(c.nombre)}${st <= 0 ? ' (agotado)' : ''}" ${st <= 0 ? 'disabled' : ''}>${cara}</button>`;
             }).join('');
@@ -848,11 +848,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     `<input type="radio" name="gallery-${esc(prod.id)}" id="img${i + 1}-${esc(prod.id)}" ${i === 0 ? 'checked' : ''} class="gallery-selector">`
                 ).join('');
                 const displayImages = fotos.map((img, i) =>
-                    `<img src="${esc(img)}" class="img-display img-${i + 1}" alt="${esc(prod.nombre)} - Foto ${i + 1}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">`
+                    `<img loading="lazy" src="${esc(img)}" class="img-display img-${i + 1}" alt="${esc(prod.nombre)} - Foto ${i + 1}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">`
                 ).join('');
 
                 const thumbnails = fotos.map((img, i) =>
-                    `<label for="img${i + 1}-${esc(prod.id)}" class="thumb-item"><img src="${esc(img)}" alt="Vista ${i + 1}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'"></label>`
+                    `<label for="img${i + 1}-${esc(prod.id)}" class="thumb-item"><img loading="lazy" src="${esc(img)}" alt="Vista ${i + 1}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'"></label>`
                 ).join('');
 
                 const modal = document.createElement('div');
@@ -884,7 +884,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const st = Number(c.stock) || 0;
                     const sel = (colDef && varDef && v.id === varDef.id && c.id === colDef.id) ? ' seleccionado' : '';
                     const cara = c.foto
-                        ? `<img src="${esc(c.foto)}" alt="${esc(c.nombre)}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">`
+                        ? `<img loading="lazy" src="${esc(c.foto)}" alt="${esc(c.nombre)}" onerror="this.onerror=null;this.src='${IMG_FALLBACK}'">`
                         : esc(c.nombre);
                     return `<button type="button" class="color-opt${sel}" data-parent="${esc(prod.id)}" data-var-id="${esc(v.id)}" data-color-id="${esc(c.id)}" data-color-nombre="${esc(c.nombre)}" data-color-precio="${esc(c.precio || v.precio)}" data-color-stock="${st}" data-color-foto="${esc(c.foto || v.foto || '')}" title="${esc(c.nombre)}${st <= 0 ? ' (agotado)' : ''}" ${st <= 0 ? 'disabled' : ''}>${cara}</button>`;
                 }).join('');
